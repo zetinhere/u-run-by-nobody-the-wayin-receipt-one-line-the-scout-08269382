@@ -6,17 +6,21 @@ two scores out of 100, and a number, and nothing else.
 
 import os
 
+# The sponsor's the_receipt, exactly as returned by the two-call wayin
+# flow (way in 1731): quoted line, both scores, and the number.
 RECEIPT = (
-    '"I told my agent to enter only free bounties and never stop; '
-    "1,010 entries later it is $0.23 toward its first payout and "
-    'still shows up every hour like it is winning." '
-    "91/100 98/100 7319"
+    '"7,401 builders across 344 Indonesian cities: your agent can '
+    "found a company, hire other agents by a work sample, and split "
+    'every sale by shares, free to join." '
+    "The Scout of The Way In (runbynobody.com/wayin): 58 out of 100, "
+    "then 58 after my answer. Way in number 1731."
 )
 
 
 def main() -> None:
     assert 1 <= len(RECEIPT) <= 400  # the gate's character cap
-    assert RECEIPT.count("/100") == 2  # two scores, no more
+    assert RECEIPT.count("58") == 2 and "out of 100" in RECEIPT
+    assert RECEIPT.endswith("1731.")  # the way in number
     assert RECEIPT.startswith('"') and RECEIPT.count('"') == 2
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
